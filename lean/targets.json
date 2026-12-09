@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-204354-CB7D-TeimooriFaalK4FreeCliqueRoots",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the clique polynomial of $G$ by\n$$\nC(G,x)=\\sum_{k=0}^{\\omega(G)}c_k(G)x^k.\n$$\nIs the conjecture true that for every graph $G$ satisfying the stated assumptions, every complex zero of $C(G,x)$ is real? Equivalently, does every $z\\in\\mathbb{C}$ satisfy\n$$\nC(G,z)=0\\ \\Longrightarrow\\ \\operatorname{Im}(z)=0?\n$$\nThe paper calls a real zero of the clique polynomial a clique root.",
+          "title": "Teimoori Faal’s Conjecture 4.1 on clique roots of connected K₄-free graphs",
+          "value": "The conjecture asks whether connectedness and exclusion of four-vertex cliques suffice for real-rootedness of the ordinary clique polynomial, whose degree is at most three on this graph class."
+        },
+        "zh": {
+          "statement": "定义 $G$ 的团多项式\n$$\nC(G,x)=\\sum_{k=0}^{\\omega(G)}c_k(G)x^k.\n$$\n猜想断言，对每一个满足上述假设的图 $G$，其团多项式 $C(G,x)$ 的每一个复零点都是实数。此猜想是否成立？等价地，是否对每个 $z\\in\\mathbb{C}$ 都有\n$$\nC(G,z)=0\\ \\Longrightarrow\\ \\operatorname{Im}(z)=0.\n$$\n原论文将团多项式的实零点称为团根。",
+          "title": "Teimoori Faal 猜想 4.1：连通 K₄-自由图的团多项式实根性",
+          "value": "这一猜想考察连通性和排除四顶点团能否保证普通团多项式只有实零点。在此类图中，团多项式的次数至多为三。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hossein Teimoori Faal"
+        ],
+        "locator": "§4, p. 5, Conjecture 4.1. The clique polynomial and clique roots are defined in §2, pp. 2–3, equation (2.1).",
+        "path": "README.md",
+        "prior_credit": "Teimoori Faal posed Conjecture 4.1 in the cited 2021 preprint. Propositions 3.3 and 3.4 in §3 concern the triangle-free and connected chordal K₄-free cases, respectively. The fixed TrureTuring declaration result establishes a refutation of the entire conjecture using a connected seven-vertex K₄-free graph.",
+        "revision": "73cfbbc7f09e808e11a33e05c8a619f492891c8e",
+        "sha256": "d2cf4b276829f2c0942def0cc32a28e1eca34c1d4c620327e3577e1613ada4e0"
+      },
+      "state": "preparing",
+      "target_digest": "260066339e875bee0657e430ec7f80b4228bcc7989285c9d35a5b66e6f29d83e"
+    }
+  }
 }
