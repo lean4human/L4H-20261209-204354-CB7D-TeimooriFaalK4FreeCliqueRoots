@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite, simple, undirected, connected graph containing no clique of size four.",
+      "id": "graphs",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected → G.CliqueFree 4 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $k$, let $c_k(G)$ count the $k$-vertex cliques of $G$, with $c_0(G)=1$. Write $\\omega(G)$ for the largest clique size.",
+      "id": "clique-counts",
+      "lean_fragment": "∑ j ∈ Finset.range (Fintype.card V + 1), C ((G.cliqueFinset j).card : ℤ) * X ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the clique polynomial of $G$ by\n$$\nC(G,x)=\\sum_{k=0}^{\\omega(G)}c_k(G)x^k.\n$$",
+      "id": "ordinary-polynomial",
+      "lean_fragment": "noncomputable def tf2112CliquePoly {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : ℤ[X] :=\n  ∑ j ∈ Finset.range (Fintype.card V + 1), C ((G.cliqueFinset j).card : ℤ) * X ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the conjecture true that for every graph $G$ satisfying the stated assumptions, every complex zero of $C(G,x)$ is real? Equivalently, does every $z\\in\\mathbb{C}$ satisfy\n$$\nC(G,z)=0\\ \\Longrightarrow\\ \\operatorname{Im}(z)=0?\n$$\nThe paper calls a real zero of the clique polynomial a clique root.",
+      "id": "real-zeros",
+      "lean_fragment": "G.Connected → G.CliqueFree 4 →\n      ∀ (z : ℂ), Polynomial.aeval z (tf2112CliquePoly G) = 0 → z.im = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-73cfbbc7f09e808e11a33e05c8a619f492891c8e",
+  "reading": {
+    "en": {
+      "contribution": "The target records the full conjecture by counting clique vertex subsets and testing the resulting polynomial at every complex argument.",
+      "credit": "Hossein Teimoori Faal posed Conjecture 4.1 in arXiv:2112.09744v1. The later fixed TrureTuring declaration refutes it using a connected seven-vertex K₄-free graph.",
+      "motivation": "The conjecture asks whether connectedness and exclusion of four-vertex cliques force the ordinary clique polynomial, of degree at most three in this class, to have only real zeros.",
+      "statement": "Define the clique polynomial of $G$ by\n$$\nC(G,x)=\\sum_{k=0}^{\\omega(G)}c_k(G)x^k.\n$$\nIs the conjecture true that for every graph $G$ satisfying the stated assumptions, every complex zero of $C(G,x)$ is real? Equivalently, does every $z\\in\\mathbb{C}$ satisfy\n$$\nC(G,z)=0\\ \\Longrightarrow\\ \\operatorname{Im}(z)=0?\n$$\nThe paper calls a real zero of the clique polynomial a clique root.",
+      "title": "Teimoori Faal’s Conjecture 4.1 on clique roots of connected K₄-free graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标按团的顶点数计数，定义普通团多项式，并对每个满足前提的图及其每个复零点检验虚部是否为零。",
+      "credit": "Hossein Teimoori Faal 在 arXiv:2112.09744v1 提出猜想 4.1。后续 TrureTuring 的固定声明用七顶点连通 K₄-自由图否证完整猜想。",
+      "motivation": "猜想考察连通性与排除四顶点团能否保证普通团多项式只有实零点。该图类的团多项式次数至多为三。",
+      "statement": "定义 $G$ 的团多项式\n$$\nC(G,x)=\\sum_{k=0}^{\\omega(G)}c_k(G)x^k.\n$$\n猜想断言，对每一个满足上述假设的图 $G$，其团多项式 $C(G,x)$ 的每一个复零点都是实数。此猜想是否成立？等价地，是否对每个 $z\\in\\mathbb{C}$ 都有\n$$\nC(G,z)=0\\ \\Longrightarrow\\ \\operatorname{Im}(z)=0.\n$$\n原论文将团多项式的实零点称为团根。",
+      "title": "Teimoori Faal 猜想 4.1：连通 K₄-自由图的团多项式实根性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-204354-CB7D-TeimooriFaalK4FreeCliqueRoots",
+  "review_scope": {
+    "boundary_cases": "Connectedness requires nonemptiness. A singleton qualifies and has clique polynomial 1 + X. The empty clique contributes the constant 1, and all counts beyond the maximum clique size vanish.",
+    "correspondence": {
+      "conclusion": "For every eligible graph, zero evaluation of its clique polynomial at a complex argument implies that the argument has imaginary part zero.",
+      "correspondence": "Lean counts finite clique vertex subsets with integer coefficients, includes size zero and sums through the vertex count. The terms beyond the maximum clique size vanish. Complex algebra evaluation gives the source polynomial evaluated at a complex argument.",
+      "definitions": "Section 2 defines finite simple undirected graphs and k-cliques. Equation (2.1) uses clique counts through the maximum size and includes the empty clique. The text after the equation defines a clique root as a real zero.",
+      "hypotheses": "Each graph has a finite vertex set and simple undirected adjacency. It must be connected and contain no four-vertex clique.",
+      "reviewer": "site-review-BuYZiUMpP0CeTqh1BqxiAZGl8oiVqzYRDRCKTsbKZ28",
+      "scope": "This is the full universal claim in Conjecture 4.1. The existence and classification questions and the other conjectures on page 5 each have their own scope.",
+      "source_statement": "Conjecture 4.1 on page 5 of arXiv:2112.09744v1 asks whether every connected K₄-free graph has only clique roots."
+    },
+    "dependencies": "The target imports Mathlib for finite graph clique counting, polynomial algebra evaluation and complex numbers. Equation (2.1) and Conjecture 4.1 supply the source definition and statement.",
+    "domains": "Fintype and SimpleGraph represent finite vertex sets and symmetric irreflexive adjacency. The decidability instances provide finite counting data. Polynomial coefficients are integers and the tested roots range over all complex numbers.",
+    "nonvacuity": "A single edge on two vertices gives a connected K₄-free graph with polynomial (1 + X)² and a complex argument −1 for which the root premise holds.",
+    "preparer": "site-publication-73cfbbc7f09e808e11a33e05c8a619f492891c8e",
+    "reviewer": "site-review-BuYZiUMpP0CeTqh1BqxiAZGl8oiVqzYRDRCKTsbKZ28",
+    "source_sha256": "d2cf4b276829f2c0942def0cc32a28e1eca34c1d4c620327e3577e1613ada4e0",
+    "target_digest": "260066339e875bee0657e430ec7f80b4228bcc7989285c9d35a5b66e6f29d83e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hossein Teimoori Faal"
+    ],
+    "locator": "§4, p. 5, Conjecture 4.1. The clique polynomial and clique roots are defined in §2, pp. 2–3, equation (2.1).",
+    "path": "README.md",
+    "prior_credit": "Teimoori Faal posed Conjecture 4.1 in the cited 2021 preprint. Propositions 3.3 and 3.4 in §3 concern the triangle-free and connected chordal K₄-free cases, respectively. The fixed TrureTuring declaration result establishes a refutation of the entire conjecture using a connected seven-vertex K₄-free graph.",
+    "revision": "73cfbbc7f09e808e11a33e05c8a619f492891c8e",
+    "sha256": "d2cf4b276829f2c0942def0cc32a28e1eca34c1d4c620327e3577e1613ada4e0"
+  },
+  "source_digest": "d2cf4b276829f2c0942def0cc32a28e1eca34c1d4c620327e3577e1613ada4e0",
+  "sources": {
+    "README.md": {
+      "sha256": "d2cf4b276829f2c0942def0cc32a28e1eca34c1d4c620327e3577e1613ada4e0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\n/-- The ordinary clique polynomial, including the empty clique. -/\nnoncomputable def tf2112CliquePoly {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : ℤ[X] :=\n  ∑ j ∈ Finset.range (Fintype.card V + 1), C ((G.cliqueFinset j).card : ℤ) * X ^ j\n\n/-- Teimoori Faal, arXiv:2112.09744v1, Conjecture 4.1, p. 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected → G.CliqueFree 4 →\n      ∀ (z : ℂ), Polynomial.aeval z (tf2112CliquePoly G) = 0 → z.im = 0\n",
+    "state": "preparing",
+    "target_digest": "260066339e875bee0657e430ec7f80b4228bcc7989285c9d35a5b66e6f29d83e"
+  },
+  "target_id": "proposition"
+}
