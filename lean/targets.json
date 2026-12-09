@@ -24,6 +24,30 @@
           "value": "这一猜想考察连通性和排除四顶点团能否保证普通团多项式只有实零点。在此类图中，团多项式的次数至多为三。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness requires nonemptiness. A singleton qualifies and has clique polynomial 1 + X. The empty clique contributes the constant 1, and all counts beyond the maximum clique size vanish.",
+        "correspondence": {
+          "conclusion": "For every eligible graph, zero evaluation of its clique polynomial at a complex argument implies that the argument has imaginary part zero.",
+          "correspondence": "Lean counts finite clique vertex subsets with integer coefficients, includes size zero and sums through the vertex count. The terms beyond the maximum clique size vanish. Complex algebra evaluation gives the source polynomial evaluated at a complex argument.",
+          "definitions": "Section 2 defines finite simple undirected graphs and k-cliques. Equation (2.1) uses clique counts through the maximum size and includes the empty clique. The text after the equation defines a clique root as a real zero.",
+          "hypotheses": "Each graph has a finite vertex set and simple undirected adjacency. It must be connected and contain no four-vertex clique.",
+          "reviewer": "site-review-BuYZiUMpP0CeTqh1BqxiAZGl8oiVqzYRDRCKTsbKZ28",
+          "scope": "This is the full universal claim in Conjecture 4.1. The existence and classification questions and the other conjectures on page 5 each have their own scope.",
+          "source_statement": "Conjecture 4.1 on page 5 of arXiv:2112.09744v1 asks whether every connected K₄-free graph has only clique roots."
+        },
+        "dependencies": "The target imports Mathlib for finite graph clique counting, polynomial algebra evaluation and complex numbers. Equation (2.1) and Conjecture 4.1 supply the source definition and statement.",
+        "domains": "Fintype and SimpleGraph represent finite vertex sets and symmetric irreflexive adjacency. The decidability instances provide finite counting data. Polynomial coefficients are integers and the tested roots range over all complex numbers.",
+        "evidence": {
+          "audit_sha256": "f303da0d46ba24046baf72344d55eba55d9bf053058fde1949418429ee880c1a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e3ce08af50222a4dc6a7a738be676883fc83884720836bad36b9fd77daed6783"
+        },
+        "nonvacuity": "A single edge on two vertices gives a connected K₄-free graph with polynomial (1 + X)² and a complex argument −1 for which the root premise holds.",
+        "preparer": "site-publication-73cfbbc7f09e808e11a33e05c8a619f492891c8e",
+        "reviewer": "site-review-BuYZiUMpP0CeTqh1BqxiAZGl8oiVqzYRDRCKTsbKZ28",
+        "source_sha256": "d2cf4b276829f2c0942def0cc32a28e1eca34c1d4c620327e3577e1613ada4e0",
+        "target_digest": "260066339e875bee0657e430ec7f80b4228bcc7989285c9d35a5b66e6f29d83e"
+      },
       "source": {
         "authors": [
           "Hossein Teimoori Faal"
@@ -34,7 +58,7 @@
         "revision": "73cfbbc7f09e808e11a33e05c8a619f492891c8e",
         "sha256": "d2cf4b276829f2c0942def0cc32a28e1eca34c1d4c620327e3577e1613ada4e0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "260066339e875bee0657e430ec7f80b4228bcc7989285c9d35a5b66e6f29d83e"
     }
   }
