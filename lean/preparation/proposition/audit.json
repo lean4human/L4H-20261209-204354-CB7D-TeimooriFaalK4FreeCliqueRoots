@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectedness entails nonemptiness. Graphs with at most three vertices satisfy clique exclusion automatically and remain subject to connectedness.",
+      "clause": "graphs",
+      "conclusion": "The two graph premises govern the subsequent claim about every complex zero of the corresponding clique polynomial.",
+      "definitions": "A SimpleGraph represents symmetric irreflexive adjacency. A forbidden four-vertex clique is a four-element subset whose vertices are pairwise adjacent.",
+      "dependencies": "Mathlib supplies the graph and finiteness definitions. Decidable equality and adjacency are available on finite vertex sets.",
+      "hypotheses": "Fintype supplies finiteness. G.Connected and G.CliqueFree 4 encode the two explicit graph restrictions.",
+      "nonvacuity": "The graph with two vertices joined by one edge satisfies both graph premises and shows that the graph class is inhabited.",
+      "quantifiers": "The binders range over a finite vertex type and every simple graph on it. Connectedness and clique exclusion are premises on each graph.",
+      "scope_and_credit": "The graph conventions come from §2 and the two explicit restrictions from Hossein Teimoori Faal’s Conjecture 4.1 in §4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty clique contributes one. Every size above the maximum clique size has count zero.",
+      "clause": "clique-counts",
+      "conclusion": "Each count is the coefficient of its corresponding degree. Degree zero counts exactly the unique empty clique.",
+      "definitions": "The cardinality of G.cliqueFinset j counts the unordered j-vertex clique subsets. The integer cast preserves the count.",
+      "dependencies": "Mathlib supplies cliqueFinset, finite cardinality and the integer coefficient type. Section 2 supplies the source count convention.",
+      "hypotheses": "Finiteness gives a finite set of possible clique subsets. K₄-freeness forces all counts of size four and above to vanish.",
+      "nonvacuity": "The single-edge graph has counts one, two and one in sizes zero, one and two, so positive sizes can contribute.",
+      "quantifiers": "The count convention is stated for every nonnegative integer k. Lean uses natural indices from zero through the vertex count.",
+      "scope_and_credit": "The ordinary clique counts are defined by Hossein Teimoori Faal in §2. Their correspondence holds for every finite simple graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size-zero coefficient is one even on an empty vertex set. In the conjecture the maximum degree is three and smaller degrees are allowed.",
+      "clause": "ordinary-polynomial",
+      "conclusion": "Summing through the vertex count gives the same polynomial as summing through the largest clique size because the extra coefficients vanish.",
+      "definitions": "For each index, the constant polynomial C at the integer clique count multiplies X to the indexed power, as in equation (2.1).",
+      "dependencies": "Mathlib supplies integer polynomials, constants, powers and the canonical integer-to-complex algebra evaluation.",
+      "hypotheses": "Finiteness suffices to define the sum. Connectedness and K₄-freeness constrain the subsequent root assertion.",
+      "nonvacuity": "The constant coefficient one makes the polynomial nonzero. A single edge yields a nonconstant polynomial with coefficients one, two and one.",
+      "quantifiers": "The definition takes any finite simple graph and sums over natural sizes. Its polynomial will be evaluated at arbitrary complex numbers in the target.",
+      "scope_and_credit": "Equation (2.1) of the cited preprint defines the ordinary univariate polynomial with the size-zero convention used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated zeros are covered by the pointwise implication. No assumption on the degree or multiplicity is needed.",
+      "clause": "real-zeros",
+      "conclusion": "The implication starts at polynomial evaluation equal to zero and concludes z.im = 0. This is the positive conjecture.",
+      "definitions": "Polynomial.aeval uses the integer algebra map into ℂ and evaluates at z. Imaginary part zero characterizes membership in the real line.",
+      "dependencies": "Mathlib supplies complex imaginary parts and polynomial algebra evaluation. The coefficient correspondence identifies the evaluated polynomial with (2.1).",
+      "hypotheses": "The graph is connected and K₄-free. The zero-evaluation premise selects the polynomial roots to which the conclusion applies.",
+      "nonvacuity": "The two-vertex single-edge graph has zero −1, so the zero-evaluation premise is attained within the stated graph class.",
+      "quantifiers": "The claim quantifies over every graph satisfying both premises and every complex number z with zero evaluation.",
+      "scope_and_credit": "Hossein Teimoori Faal posed the universal assertion. TrureTuring’s fixed theorem is separately credited for the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e3ce08af50222a4dc6a7a738be676883fc83884720836bad36b9fd77daed6783",
+  "repository": "lean4human/L4H-20261209-204354-CB7D-TeimooriFaalK4FreeCliqueRoots",
+  "reviewer_operation": "site-review-BuYZiUMpP0CeTqh1BqxiAZGl8oiVqzYRDRCKTsbKZ28",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the graph conventions and hypotheses of Conjecture 4.1, the clique counts, the empty-clique convention, equation (2.1), and the definition of a clique root from §2. The target covers every eligible graph and every complex zero. Its sum through the vertex count gives the same polynomial because all counts above the largest clique size vanish. The conjecture and the later refutation have separate attribution.",
+  "source_digest": "d2cf4b276829f2c0942def0cc32a28e1eca34c1d4c620327e3577e1613ada4e0",
+  "target_id": "proposition"
+}
